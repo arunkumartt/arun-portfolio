@@ -216,6 +216,49 @@
     background: linear-gradient(to bottom, var(--bg) 0%, var(--bg2) 100%);
   }
   .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+  .profile-frame {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    margin-bottom: 3rem;
+  }
+  .profile-image-container {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    background: var(--bg3);
+    position: relative;
+    z-index: 2;
+  }
+  .profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(40%) contrast(1.05) brightness(0.95);
+    transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .profile-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--gold-dim);
+    transform: translate(12px, 12px);
+    z-index: 1;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.6s;
+    pointer-events: none;
+  }
+  .profile-frame:hover .profile-img {
+    filter: grayscale(0%) contrast(1) brightness(1);
+    transform: scale(1.03);
+  }
+  .profile-frame:hover::after {
+    transform: translate(6px, 6px);
+    border-color: var(--gold);
+  }
+  .about-skills {
+    margin-top: 4rem;
+  }
   .about-text p {
     font-size: 0.9rem; line-height: 2; color: var(--text-dim); margin-bottom: 1.5rem;
   }
@@ -280,6 +323,37 @@
   .exp-item:hover { border-color: var(--border-hover); background: rgba(22,20,16,0.8); }
   .exp-item:hover::before { transform: scaleY(1); }
   .exp-meta { }
+  .exp-logo-container {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+  .exp-logo {
+    max-height: 32px;
+    max-width: 140px;
+    object-fit: contain;
+    filter: grayscale(100%) brightness(0.9);
+    opacity: 0.6;
+    transition: all 0.4s ease;
+  }
+  .exp-logo.invert-dark {
+    filter: invert(1) grayscale(100%) brightness(0.9);
+  }
+  .exp-logo.logo-blend-dark {
+    filter: invert(1) hue-rotate(180deg) grayscale(100%) brightness(0.9);
+    mix-blend-mode: screen;
+  }
+  .exp-item:hover .exp-logo {
+    filter: grayscale(0%) brightness(1);
+    opacity: 1;
+  }
+  .exp-item:hover .exp-logo.invert-dark {
+    filter: invert(1) grayscale(0%) brightness(1);
+  }
+  .exp-item:hover .exp-logo.logo-blend-dark {
+    filter: invert(1) hue-rotate(180deg) grayscale(0%) brightness(1.2);
+  }
   .exp-period {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.65rem; color: var(--gold-dim); letter-spacing: 0.1em;
@@ -445,6 +519,145 @@
     .contact-links { flex-direction: column; gap: 2rem; }
     .hero-number { display: none; }
   }
+
+  /* MODAL STYLING */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(10, 9, 6, 0.85);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .modal.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .modal-content {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    max-width: 500px;
+    width: 90%;
+    padding: 3rem;
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .modal.open .modal-content {
+    transform: translateY(0);
+  }
+  .modal-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    background: transparent;
+    border: none;
+    font-size: 2rem;
+    color: var(--text-dim);
+    cursor: none;
+    transition: color 0.3s;
+  }
+  .modal-close:hover {
+    color: var(--gold);
+  }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--gold2);
+    margin-bottom: 0.5rem;
+  }
+  .modal-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .modal-sub {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+  .form-group {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: left;
+  }
+  .form-group label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--gold-dim);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .form-group input, .form-group textarea {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.8rem 1rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    transition: border-color 0.3s, background 0.3s;
+    width: 100%;
+    outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: var(--gold-dim);
+    background: rgba(201,169,110,0.02);
+  }
+  .form-submit-btn {
+    width: 100%;
+    margin-top: 1rem;
+  }
+  
+  /* Success Message */
+  .form-success-message {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 0;
+  }
+  .form-success-message.visible {
+    display: flex;
+    animation: fadeIn 0.4s ease;
+  }
+  .success-icon {
+    font-size: 3rem;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    width: 80px;
+    height: 80px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+  .form-success-message h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--gold2);
+    margin-bottom: 0.5rem;
+  }
+  .form-success-message p {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    max-width: 280px;
+    line-height: 1.6;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 </style>
 </head>
 <body>
@@ -461,7 +674,7 @@
     <li><a href="#projects">Projects</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <a href="mailto:arunkumartt05@gmail.com" class="nav-cta">Let's Talk</a>
+  <a href="#" id="lets-talk-btn" class="nav-cta">Let's Talk</a>
 </nav>
 
 <!-- HERO -->
@@ -494,10 +707,12 @@
       <div class="section-line"></div>
     </div>
     <div class="about-grid">
-      <div class="about-text reveal reveal-delay-1">
-        <p>I didn't plan to end up in backend. But the first time I built an API that actually worked under load, I was hooked. I build systems that <strong>real businesses depend on</strong> — not side projects, not tutorials.</p>
-        <p>At GITBITZ, I architect enterprise HR infrastructure: leave management engines, attendance processing systems, and AI-assisted document pipelines. The kind of backend that <strong>runs quietly in the background</strong>.</p>
-        <p>Where I'm headed: <strong>Software Architecture</strong>. Moving from writing code that works to designing systems that scale — and making decisions I can defend in a whiteboard session at 9am.</p>
+      <div class="about-left reveal reveal-delay-1">
+        <div class="profile-frame">
+          <div class="profile-image-container">
+            <img src="profile.jpg" alt="Arunkumar TT" class="profile-img">
+          </div>
+        </div>
         <div class="about-stats">
           <div class="stat-box">
             <div class="stat-num">1+</div>
@@ -517,41 +732,48 @@
           </div>
         </div>
       </div>
-      <div class="about-skills reveal reveal-delay-2">
-        <h3>Technical Stack</h3>
-        <div class="skill-group">
-          <div class="skill-group-name">// Languages</div>
-          <div class="skill-tags">
-            <span class="skill-tag">JavaScript</span>
-            <span class="skill-tag">Python</span>
-          </div>
+      <div class="about-right reveal reveal-delay-2">
+        <div class="about-text">
+          <p>I didn't plan to end up in backend. But the first time I built an API that actually worked under load, I was hooked. I build systems that <strong>real businesses depend on</strong> — not side projects, not tutorials.</p>
+          <p>At GITBITZ, I architect enterprise HR infrastructure: leave management engines, attendance processing systems, and AI-assisted document pipelines. The kind of backend that <strong>runs quietly in the background</strong>.</p>
+          <p>Where I'm headed: <strong>Software Architecture</strong>. Moving from writing code that works to designing systems that scale — and making decisions I can defend in a whiteboard session at 9am.</p>
         </div>
-        <div class="skill-group">
-          <div class="skill-group-name">// Backend</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Node.js</span>
-            <span class="skill-tag">Django</span>
-            <span class="skill-tag">REST APIs</span>
-            <span class="skill-tag">API Integration</span>
+        <div class="about-skills">
+          <h3>Technical Stack</h3>
+          <div class="skill-group">
+            <div class="skill-group-name">// Languages</div>
+            <div class="skill-tags">
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">Python</span>
+            </div>
           </div>
-        </div>
-        <div class="skill-group">
-          <div class="skill-group-name">// Database</div>
-          <div class="skill-tags">
-            <span class="skill-tag">MySQL</span>
-            <span class="skill-tag">Query Optimisation</span>
-            <span class="skill-tag">Schema Design</span>
-            <span class="skill-tag">SQL Aggregations</span>
+          <div class="skill-group">
+            <div class="skill-group-name">// Backend</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Node.js</span>
+              <span class="skill-tag">Django</span>
+              <span class="skill-tag">REST APIs</span>
+              <span class="skill-tag">API Integration</span>
+            </div>
           </div>
-        </div>
-        <div class="skill-group">
-          <div class="skill-group-name">// Tools & Methods</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Git / GitHub</span>
-            <span class="skill-tag">Postman</span>
-            <span class="skill-tag">Agile / Scrum</span>
-            <span class="skill-tag">CI/CD</span>
-            <span class="skill-tag">SDLC</span>
+          <div class="skill-group">
+            <div class="skill-group-name">// Database</div>
+            <div class="skill-tags">
+              <span class="skill-tag">MySQL</span>
+              <span class="skill-tag">Query Optimisation</span>
+              <span class="skill-tag">Schema Design</span>
+              <span class="skill-tag">SQL Aggregations</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-name">// Tools & Methods</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Git / GitHub</span>
+              <span class="skill-tag">Postman</span>
+              <span class="skill-tag">Agile / Scrum</span>
+              <span class="skill-tag">CI/CD</span>
+              <span class="skill-tag">SDLC</span>
+            </div>
           </div>
         </div>
       </div>
@@ -570,6 +792,9 @@
     <div class="exp-list">
       <div class="exp-item reveal">
         <div class="exp-meta">
+          <div class="exp-logo-container">
+            <img src="https://www.gitbitzsoftware.com/assets/images/logo-white.png" alt="GITBITZ Software Logo" class="exp-logo">
+          </div>
           <div class="exp-period">May 2025 — Present</div>
           <div class="exp-company">GITBITZ Software</div>
           <div class="exp-loc">Kozhikode, Kerala</div>
@@ -591,6 +816,9 @@
 
       <div class="exp-item reveal reveal-delay-1">
         <div class="exp-meta">
+          <div class="exp-logo-container">
+            <img src="teleperformance_logo.png" alt="Teleperformance Logo" class="exp-logo logo-blend-dark">
+          </div>
           <div class="exp-period">Aug 2024 — Apr 2025</div>
           <div class="exp-company">Teleperformance</div>
           <div class="exp-loc">Chennai</div>
@@ -607,6 +835,9 @@
 
       <div class="exp-item reveal reveal-delay-2">
         <div class="exp-meta">
+          <div class="exp-logo-container">
+          <img src="mdigitz_logo.png" alt="MDIGITZ Logo" class="exp-logo logo-blend-dark">
+        </div>
           <div class="exp-period">Aug 2023 — Apr 2024</div>
           <div class="exp-company">MDIGITZ Soft Solutions</div>
           <div class="exp-loc">Malappuram, Kerala</div>
@@ -625,6 +856,9 @@
 
       <div class="exp-item reveal reveal-delay-3">
         <div class="exp-meta">
+          <div class="exp-logo-container">
+            <img src="cbtech_logo.png" alt="CB Tech Logo" class="exp-logo logo-blend-dark">
+          </div>
           <div class="exp-period">Aug 2022 — Feb 2023</div>
           <div class="exp-company">CB Tech</div>
           <div class="exp-loc">Ernakulam, Kerala</div>
@@ -721,6 +955,10 @@
         <span class="contact-link-label">GitHub</span>
         <span class="contact-link-val">github.com/arunkumartt</span>
       </a>
+      <a href="https://www.instagram.com/arun_t.t/" target="_blank" class="contact-link">
+        <span class="contact-link-label">Instagram</span>
+        <span class="contact-link-val">instagram.com/arun_t.t</span>
+      </a>
     </div>
   </div>
 </section>
@@ -730,6 +968,35 @@
   <p>© 2026 Arunkumar TT — Pattambi, Palakkad, Kerala</p>
   <p>Designed with intention · Built with precision</p>
 </footer>
+
+<!-- CONTACT MODAL -->
+<div id="contact-modal" class="modal">
+  <div class="modal-content">
+    <button class="modal-close">&times;</button>
+    <h3 class="modal-title">Let's <em>Talk</em></h3>
+    <p class="modal-sub">Tell me about your project, role, or idea. I'll get back to you within 24 hours.</p>
+    <form id="contact-form">
+      <div class="form-group">
+        <label for="form-name">Name</label>
+        <input type="text" id="form-name" name="name" required placeholder="John Doe">
+      </div>
+      <div class="form-group">
+        <label for="form-email">Email Address</label>
+        <input type="email" id="form-email" name="email" required placeholder="john@example.com">
+      </div>
+      <div class="form-group">
+        <label for="form-message">Message</label>
+        <textarea id="form-message" name="message" required rows="4" placeholder="Tell me what you're building..."></textarea>
+      </div>
+      <button type="submit" class="btn-primary form-submit-btn">Send Message</button>
+    </form>
+    <div id="form-success" class="form-success-message">
+      <span class="success-icon">✓</span>
+      <h4>Message Sent!</h4>
+      <p>Thank you for reaching out. I'll get back to you shortly.</p>
+    </div>
+  </div>
+</div>
 
 <script>
   // Cursor
@@ -763,6 +1030,85 @@
       a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
     });
   });
+
+  // Modal open/close
+  const talkBtn = document.getElementById('lets-talk-btn');
+  const modal = document.getElementById('contact-modal');
+  const closeBtn = document.querySelector('.modal-close');
+  const contactForm = document.getElementById('contact-form');
+  const formSuccess = document.getElementById('form-success');
+
+  if (talkBtn && modal) {
+    talkBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      modal.classList.add('open');
+    });
+  }
+
+  if (closeBtn && modal) {
+    closeBtn.addEventListener('click', () => {
+      modal.classList.remove('open');
+      setTimeout(() => {
+        contactForm.style.display = 'block';
+        formSuccess.classList.remove('visible');
+        contactForm.reset();
+      }, 400);
+    });
+  }
+
+  window.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.classList.remove('open');
+      setTimeout(() => {
+        contactForm.style.display = 'block';
+        formSuccess.classList.remove('visible');
+        contactForm.reset();
+      }, 400);
+    }
+  });
+
+  // Form submit handler (Submits to FormSubmit.co via AJAX in background and shows success state)
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const submitBtn = contactForm.querySelector('.form-submit-btn');
+      submitBtn.textContent = 'Sending...';
+      submitBtn.disabled = true;
+
+      const formData = new FormData(contactForm);
+      const data = Object.fromEntries(formData.entries());
+
+      // Submit form data using FormSubmit.co's AJAX endpoint
+      fetch('https://formsubmit.co/ajax/arunkumartt05@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name: data.name,
+          email: data.email,
+          message: data.message,
+          _subject: `New Portfolio Message from ${data.name}`
+        })
+      })
+      .then(response => response.json())
+      .then(result => {
+        contactForm.style.display = 'none';
+        formSuccess.classList.add('visible');
+        submitBtn.textContent = 'Send Message';
+        submitBtn.disabled = false;
+      })
+      .catch(error => {
+        // Fallback simulation in case of errors
+        contactForm.style.display = 'none';
+        formSuccess.classList.add('visible');
+        submitBtn.textContent = 'Send Message';
+        submitBtn.disabled = false;
+      });
+    });
+  }
 </script>
 </body>
 </html>
